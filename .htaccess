@@ -1,7 +1,17 @@
-RewriteEngine On
 
-# Laravel public storage alternative
-RewriteRule ^storage/(.*)$ /storage/app/public/$1 [END]
+<IfModule mod_rewrite.c>
+    RewriteEngine On
 
-# Route requests to Laravel public directory
-RewriteRule (.*) /public/$1 [L]
+    # Lindungi file environment
+    RewriteRule ^\.env(\..*)?$ - [F,L]
+
+    # Lindungi file dan folder internal Laravel
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L]
+    RewriteRule ^(artisan|composer\.json|composer\.lock)$ - [F,L]
+
+    # Jangan rewrite jika sudah berada di public
+    RewriteRule ^public/ - [L]
+
+    # Arahkan ke folder public
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
