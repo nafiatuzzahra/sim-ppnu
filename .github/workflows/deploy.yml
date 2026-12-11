@@ -47,6 +47,11 @@ jobs:
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
+          test -n "$APP_KEY" || { echo "APP_KEY kosong"; exit 1; }
+          test -n "$DB_HOST" || { echo "DB_HOST kosong"; exit 1; }
+          test -n "$DB_DATABASE" || { echo "DB_DATABASE kosong"; exit 1; }
+          test -n "$DB_USERNAME" || { echo "DB_USERNAME kosong"; exit 1; }
+          test -n "$DB_PASSWORD" || { echo "DB_PASSWORD kosong"; exit 1; }
           cat > .env <<EOF
           APP_NAME="SIM-Pesantren"
           APP_ENV=production
