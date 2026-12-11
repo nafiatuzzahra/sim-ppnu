@@ -46,16 +46,18 @@ jobs:
           DB_DATABASE: ${{ secrets.DB_DATABASE }}
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          VIEW_COMPILED_PATH: storage/framework/views
         run: |
           test -n "$APP_KEY" || { echo "APP_KEY kosong"; exit 1; }
           test -n "$DB_HOST" || { echo "DB_HOST kosong"; exit 1; }
           test -n "$DB_DATABASE" || { echo "DB_DATABASE kosong"; exit 1; }
           test -n "$DB_USERNAME" || { echo "DB_USERNAME kosong"; exit 1; }
           test -n "$DB_PASSWORD" || { echo "DB_PASSWORD kosong"; exit 1; }
+
           cat > .env <<EOF
           APP_NAME="SIM-Pesantren"
           APP_ENV=production
-          APP_KEY="${APP_KEY}"
+          APP_KEY=${APP_KEY}
           APP_DEBUG=false
           APP_URL=https://ppnu.site.je
 
@@ -72,7 +74,20 @@ jobs:
           SESSION_DRIVER=file
           CACHE_STORE=file
           QUEUE_CONNECTION=sync
+
+          VIEW_COMPILED_PATH=${VIEW_COMPILED_PATH}
           EOF
+
+      - name: Prepare Laravel storage directories
+        run: |
+          mkdir -p storage/framework/cache/data
+          mkdir -p storage/framework/sessions
+          mkdir -p storage/framework/views
+          mkdir -p storage/logs
+          touch storage/framework/cache/data/.gitkeep
+          touch storage/framework/sessions/.gitkeep
+          touch storage/framework/views/.gitkeep
+          touch storage/logs/.gitkeep
 
       - name: Deploy to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -91,9 +106,5 @@ jobs:
             **/.claude/**
             **/node_modules/**
             **/tests/**
-            **/storage/logs/**
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
             **/storage/app/public/**
             **/favicon.ico
