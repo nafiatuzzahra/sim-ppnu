@@ -1,0 +1,7 @@
+RewriteEngine On
+
+# Laravel public storage alternative
+RewriteRule ^storage/(.*)$ /storage/app/public/$1 [END]
+
+# Route requests to Laravel public directory
+RewriteRule (.*) /public/$1 [L]
